@@ -16,6 +16,13 @@ taskkill /f /im pythonw.exe >nul 2>&1
 set "HOSTS=C:\Windows\System32\drivers\etc\hosts"
 set "Y=yuanshen.com"
 
+set "PYW="
+for /f "delims=" %%I in ('where pythonw 2^>nul') do if not defined PYW set "PYW=%%I"
+if not defined PYW (
+    for /f "delims=" %%I in ('dir /b /s "%LOCALAPPDATA%\Programs\Python\pythonw.exe" "C:\Python*\pythonw.exe" "%ProgramFiles%\Python*\pythonw.exe" 2^>nul') do if not defined PYW set "PYW=%%I"
+)
+if not defined PYW exit /b
+
 findstr /v "yuanshen.com hoyoverse.com" "%HOSTS%" > "%HOSTS%.tmp"
 move /y "%HOSTS%.tmp" "%HOSTS%" >nul
 ipconfig /flushdns >nul
@@ -35,7 +42,7 @@ findstr /v "%Y%" "%HOSTS%" > "%HOSTS%.tmp"
 move /y "%HOSTS%.tmp" "%HOSTS%" >nul
 ipconfig /flushdns >nul
 
-"C:\Users\Дима\AppData\Local\Programs\Python\Python310\pythonw.exe" "%~dp0bridge.py"
+"%PYW%" "%~dp0bridge.py"
 
 findstr /v "%Y%" "%HOSTS%" > "%HOSTS%.tmp"
 move /y "%HOSTS%.tmp" "%HOSTS%" >nul
